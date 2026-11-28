@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Пример: яркий стиль (кофейня «Утро»)</title>
+<!-- Стиль «яркий»: для кафе, магазинов, товаров. Сочные цвета, крупные слова, предметы нарисованы CSS,
+     сцены сменяются кругом (wipe). Кофейня «Утро» выдуманная.
+     Сборка: node tools/render_reel.cjs primer-yarkiy → reels/out/primer-yarkiy.mp4 -->
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--bg:#FF6B2C;--ink:#FFF1DE;--brown:#2A140B;--sun:#FFC93C;--font:'Medeo Sans',sans-serif}
+.title{position:absolute;left:0;right:0;text-align:center;font-weight:900;letter-spacing:-.045em;line-height:.9;margin:0}
+.sub{position:absolute;left:0;right:0;text-align:center;font-weight:700;letter-spacing:-.02em;margin:0}
+/* чашка */
+.cup{position:absolute;left:50%;top:830px;width:640px;height:620px;margin-left:-320px}
+.cup .body{position:absolute;left:110px;top:150px;width:420px;height:360px;background:var(--ink);border-radius:28px 28px 190px 190px}
+.cup .coffee{position:absolute;left:110px;top:120px;width:420px;height:70px;border-radius:50%;background:#7A3E1D;border:16px solid var(--ink)}
+.cup .handle{position:absolute;left:470px;top:210px;width:170px;height:170px;border-radius:50%;border:38px solid var(--ink)}
+.cup .saucer{position:absolute;left:20px;top:500px;width:600px;height:90px;border-radius:50%;background:var(--ink);box-shadow:0 24px 0 rgba(42,20,11,.18)}
+.steam{position:absolute;top:-100px;width:40px;height:200px;border-radius:40px;border-left:14px solid rgba(255,241,222,.85);animation:steam 2.2s ease-out infinite both}
+@keyframes steam{0%{opacity:0;transform:translateY(40px) scaleY(.8)}30%{opacity:.9}100%{opacity:0;transform:translateY(-140px) scaleY(1.1)}}
+/* карточки меню */
+.card{position:absolute;left:150px;width:780px;height:210px;border-radius:40px;display:flex;align-items:center;justify-content:space-between;padding:0 60px;animation:drop 1s var(--ease) both}
+.card b{font-size:84px;white-space:nowrap;font-weight:900;letter-spacing:-.035em}
+.card span{font-size:64px;white-space:nowrap;font-weight:700;letter-spacing:-.02em}
+@keyframes drop{0%{opacity:0;transform:translateY(-1500px) rotate(var(--r0))}70%{opacity:1;transform:translateY(30px) rotate(var(--r))}100%{opacity:1;transform:translateY(0) rotate(var(--r))}}
+/* зёрна */
+.bean{position:absolute;top:0;width:86px;height:120px;border-radius:50%;background:#8A4A24;animation:fall 3.4s linear both}
+.bean:after{content:'';position:absolute;left:38px;top:14px;width:10px;height:92px;border-radius:10px;background:#4A2410;transform:rotate(12deg)}
+@keyframes fall{from{transform:translateY(-300px) rotate(0)}to{transform:translateY(2300px) rotate(var(--spin))}}
+.wa{position:absolute;left:50%;top:880px;margin-left:-370px;width:740px;height:170px;border-radius:999px;background:#25D366;color:#0D100E;display:flex;align-items:center;justify-content:center;font-size:66px;font-weight:800;letter-spacing:-.02em}
+</style>
+</head>
+<body data-dur="15">
+<div class="stage">
+
+<!-- 1. Утро, кофе у дома -->
+<div class="sc" data-in="0" data-out="4" style="background:var(--bg)">
+  <div class="title" style="top:300px;font-size:300px;color:var(--ink);animation:up .8s var(--ease) .15s both">УТРО</div>
+  <div class="sub" style="top:600px;font-size:88px;color:var(--brown);animation:up .7s var(--ease) .45s both">кофе у&nbsp;дома</div>
+  <div class="cup" style="animation:pop .9s var(--spring) .7s both">
+    <div class="steam" style="left:230px;animation-delay:1.2s"></div>
+    <div class="steam" style="left:300px;animation-delay:1.7s"></div>
+    <div class="steam" style="left:370px;animation-delay:2.2s"></div>
+    <div class="saucer"></div><div class="handle"></div><div class="body"></div><div class="coffee"></div>
+  </div>
+</div>
+
+<!-- 2. Меню -->
+<div class="sc" data-in="3.2" data-out="8.2" style="background:var(--ink);animation:wipe .8s var(--snap) 3.2s both">
+  <div class="title" style="top:290px;left:150px;text-align:left;font-size:200px;color:var(--brown);animation:fromL .7s var(--ease) 3.6s both">Меню</div>
+  <div class="card" style="top:520px;background:var(--bg);color:var(--ink);--r0:-14deg;--r:-4deg;animation-delay:3.9s"><b>Капучино</b><span>1&nbsp;200&nbsp;₸</span></div>
+  <div class="card" style="top:756px;background:var(--brown);color:var(--ink);--r0:12deg;--r:3deg;animation-delay:4.25s"><b>Раф</b><span>1&nbsp;500&nbsp;₸</span></div>
+  <div class="card" style="top:992px;background:var(--sun);color:var(--brown);--r0:-10deg;--r:-2deg;animation-delay:4.6s"><b>Круассан</b><span>900&nbsp;₸</span></div>
+</div>
+
+<!-- 3. Свежая обжарка -->
+<div class="sc" data-in="7.4" data-out="12" style="background:var(--brown);animation:wipe .8s var(--snap) 7.4s both">
+  <div class="bean" data-check-skip style="left:60px;--spin:420deg;animation-delay:7.6s"></div>
+  <div class="bean" data-check-skip style="left:250px;--spin:-380deg;animation-delay:8.1s"></div>
+  <div class="bean" data-check-skip style="left:470px;--spin:520deg;animation-delay:7.8s"></div>
+  <div class="bean" data-check-skip style="left:690px;--spin:-460deg;animation-delay:8.4s"></div>
+  <div class="bean" data-check-skip style="left:900px;--spin:390deg;animation-delay:7.7s"></div>
+  <div class="bean" data-check-skip style="left:150px;--spin:-300deg;animation-delay:8.9s"></div>
+  <div class="bean" data-check-skip style="left:380px;--spin:450deg;animation-delay:9.3s"></div>
+  <div class="bean" data-check-skip style="left:600px;--spin:-500deg;animation-delay:8.7s"></div>
+  <div class="bean" data-check-skip style="left:820px;--spin:360deg;animation-delay:9.1s"></div>
+  <div class="bean" data-check-skip style="left:30px;--spin:-420deg;animation-delay:9.6s"></div>
+  <div class="bean" data-check-skip style="left:520px;--spin:480deg;animation-delay:9.9s"></div>
+  <div class="bean" data-check-skip style="left:960px;--spin:-350deg;animation-delay:9.5s"></div>
+  <div class="title" style="top:640px;font-size:190px;color:var(--ink);animation:pop .8s var(--spring) 7.9s both">Свежая<br>обжарка</div>
+  <div class="sub" style="top:1060px;font-size:96px;color:var(--bg);animation:up .7s var(--ease) 8.4s both">каждое утро</div>
+</div>
+
+<!-- 4. Часы и WhatsApp -->
+<div class="sc" data-in="11.2" data-out="15" style="background:var(--bg);animation:wipe .8s var(--snap) 11.2s both">
+  <div class="sub" style="top:300px;font-size:110px;color:var(--brown);animation:up .7s var(--ease) 11.6s both">Открыты</div>
+  <div class="title" style="top:440px;font-size:210px;color:var(--ink);animation:up .8s var(--ease) 11.85s both">с&nbsp;8:00<br>до&nbsp;22:00</div>
+  <div class="wa" style="--pulse:rgba(37,211,102,.6);animation:pop .8s var(--spring) 12.5s both,pulse 1.4s ease-out 13.3s infinite">Написать в&nbsp;WhatsApp</div>
+  <div class="sub" style="top:1110px;font-size:54px;color:var(--brown);opacity:.85;animation:up .7s var(--ease) 13.2s both">УТРО · кофе у&nbsp;дома</div>
+  <div class="abs" data-safe-skip style="right:70px;top:120px;width:230px;height:230px;border-radius:50%;background:var(--sun);color:var(--brown);display:flex;align-items:center;justify-content:center;text-align:center;font-size:46px;font-weight:900;line-height:1;letter-spacing:-.02em;animation:pop .7s var(--spring) 12.1s both">
+    <div style="animation:wobble 1.6s ease-in-out 12.8s infinite both">свежая<br>выпечка</div>
+  </div>
+</div>
+
+</div>
+<script src="engine.js"></script>
+</body>
+</html>

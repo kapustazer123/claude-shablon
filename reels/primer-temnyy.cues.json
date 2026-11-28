@@ -1,0 +1,12 @@
+{"dur": 15,
+ "music": {"style": "pulse", "bpm": 124, "key": "A",
+           "sections": [{"t": 0, "name": "intro"}, {"t": 1.1, "name": "drop"}, {"t": 7, "name": "groove"}, {"t": 11, "name": "drop"}, {"t": 14, "name": "outro"}]},
+ "sfx": [
+  {"type": "hit", "t": 0.2}, {"type": "hit", "t": 0.45},
+  {"type": "impact", "t": 1.15}, {"type": "error", "t": 1.2},
+  {"type": "whoosh", "t": 3.35}, {"type": "soft", "t": 4.3},
+  {"type": "riser", "t": 4.5, "dur": 1.0}, {"type": "unlock", "t": 5.5}, {"type": "ping", "t": 5.8},
+  {"type": "whoosh", "t": 6.95},
+  {"type": "tick", "t": 7.6}, {"type": "tick", "t": 8.4}, {"type": "tick", "t": 9.2},
+  {"type": "whoosh", "t": 10.95}, {"type": "impact", "t": 11.15}, {"type": "soft", "t": 11.8}, {"type": "ping", "t": 12.5}
+ ]}

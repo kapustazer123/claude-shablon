@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Пример: светлый стиль с историей (ателье «Игла»)</title>
+<!-- Стиль «светлый с историей» (сторителлинг): для кейсов «было → стало», услуг, где важно доверие.
+     Светлый фон, мягкие появления, переписка, шаги истории. В начале ситуация клиента, название только в финале.
+     Ателье «Игла» и история выдуманные. Сборка: node tools/render_reel.cjs primer-svetlyy -->
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--bg:#F7F3EC;--ink:#1E1B16;--mute:#6B645A;--accent:#D4572A;--card:#FFFFFF}
+.soft{animation-timing-function:var(--ease)}
+.mark{position:relative;display:inline-block;z-index:0}
+.mark::before{content:'';position:absolute;left:-8px;right:-8px;bottom:6px;height:38%;background:rgba(212,87,42,.22);border-radius:8px;z-index:-1;transform-origin:0 50%;animation:strike .5s var(--ease) var(--at) both}
+.bub{position:absolute;max-width:760px;padding:30px 40px;border-radius:44px;font-size:48px;line-height:1.22;letter-spacing:-.01em;box-shadow:0 18px 50px rgba(30,27,22,.10)}
+.bub.out{right:90px;background:var(--accent);color:#fff;border-bottom-right-radius:12px}
+.bub.in{left:90px;background:var(--card);color:var(--ink);border-bottom-left-radius:12px}
+.who{position:absolute;font-family:'Medeo Mono',monospace;font-size:38px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.dots{position:absolute;left:90px;display:flex;gap:12px;padding:34px 40px;border-radius:44px;border-bottom-left-radius:12px;background:var(--card);box-shadow:0 18px 50px rgba(30,27,22,.10)}
+.dots i{width:18px;height:18px;border-radius:50%;background:#B9B1A5;animation:float .6s ease-in-out infinite}
+.step{position:absolute;left:200px;right:90px;font-size:60px;font-weight:760;letter-spacing:-.02em;line-height:1.1}
+.step small{display:block;margin-top:10px;font-size:42px;font-weight:500;color:var(--mute);letter-spacing:-.01em}
+.dot{position:absolute;left:104px;width:52px;height:52px;border-radius:50%;background:var(--bg);border:6px solid var(--accent)}
+.dot.full{background:var(--accent)}
+.pill{position:absolute;left:90px;display:inline-flex;align-items:center;gap:22px;height:136px;padding:0 60px;border-radius:68px;background:#25D366;color:#0B2814;font-size:60px;font-weight:820;letter-spacing:-.02em;box-shadow:0 18px 50px rgba(37,211,102,.35)}
+</style>
+</head>
+<body data-dur="15">
+<div class="stage">
+
+<!-- 1. Ситуация клиента -->
+<div class="sc" data-in="0" data-out="3.4">
+  <h1 class="h" style="top:300px;font-size:120px;line-height:1.06">
+    <span style="animation:up .7s var(--ease) .15s both">Платье</span>
+    <span style="animation:up .7s var(--ease) .35s both">на&nbsp;свадьбу</span>
+    <span style="animation:up .7s var(--ease) .55s both">оказалось</span>
+    <span style="animation:up .7s var(--ease) .75s both"><span class="mark" style="--at:1.4s">велико</span></span>
+  </h1>
+  <p class="t mute" style="top:880px;font-size:58px;animation:up .6s var(--ease) 1.8s both">А&nbsp;до&nbsp;праздника три дня</p>
+</div>
+
+<!-- 2. Переписка -->
+<div class="sc" data-in="3.4" data-out="7.2">
+  <div class="who" style="right:90px;top:320px;animation:fade .4s linear 3.5s both">Клиентка</div>
+  <div class="bub out" style="top:390px;animation:up .5s var(--ease) 3.6s both">Здравствуйте! Успеете ушить платье к&nbsp;субботе?</div>
+  <div class="dots" style="top:700px;animation:fade .3s linear 4.6s both,fadeout .2s linear 5.6s both"><i></i><i style="animation-delay:.15s"></i><i style="animation-delay:.3s"></i></div>
+  <div class="who" style="left:90px;top:630px;animation:fade .4s linear 4.6s both">Ателье</div>
+  <div class="bub in" style="top:700px;animation:up .5s var(--ease) 5.7s both">Да, приходите сегодня на&nbsp;примерку. Сделаем к&nbsp;пятнице</div>
+</div>
+
+<!-- 3. Как было дальше -->
+<div class="sc" data-in="7.2" data-out="11.2">
+  <div class="abs" style="left:128px;top:400px;width:4px;height:560px;background:#D9D1C4;transform-origin:50% 0;animation:grow 1.6s var(--ease) 7.4s both"></div>
+  <div class="dot full" style="top:392px;animation:pop .4s var(--spring) 7.4s both"></div>
+  <div class="step" style="top:385px;animation:up .5s var(--ease) 7.5s both">Примерка<small>Сняли мерки и&nbsp;подкололи по&nbsp;фигуре</small></div>
+  <div class="dot full" style="top:642px;animation:pop .4s var(--spring) 8.4s both"></div>
+  <div class="step" style="top:635px;animation:up .5s var(--ease) 8.5s both">Подгонка<small>Ушили в&nbsp;талии, укоротили под&nbsp;туфли</small></div>
+  <div class="dot" style="top:892px;animation:pop .4s var(--spring) 9.4s both"></div>
+  <div class="step" style="top:885px;animation:up .5s var(--ease) 9.5s both"><span class="mark" style="--at:10.1s">Готово в&nbsp;пятницу</span><small>За&nbsp;день до&nbsp;свадьбы</small></div>
+</div>
+
+<!-- 4. Финал -->
+<div class="sc" data-in="11.2" data-out="15">
+  <div class="who" style="left:90px;top:320px;animation:fade .4s linear 11.3s both">Подгонка и&nbsp;ремонт одежды</div>
+  <h2 class="h" style="top:390px;font-size:140px"><span style="animation:up .6s var(--ease) 11.4s both">Ателье</span><span class="accent" style="animation:up .6s var(--ease) 11.6s both">«Игла»</span></h2>
+  <p class="t mute" style="top:720px;font-size:54px;animation:up .6s var(--ease) 12.1s both">Пришлите фото вещи, ответим, сколько стоит и&nbsp;когда будет готово</p>
+  <div class="pill" style="top:990px;animation:pop .5s var(--spring) 12.7s both">Написать в&nbsp;WhatsApp</div>
+</div>
+
+</div>
+<script src="engine.js"></script>
+</body>
+</html>

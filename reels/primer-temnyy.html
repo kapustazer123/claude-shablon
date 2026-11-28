@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Пример: тёмный стиль с анимацией (ремонт телефонов «Плюс»)</title>
+<!-- Стиль «тёмный с анимацией» (моушн-графика): для услуг, сервисов, экспертов. Тёмный фон, один яркий цвет,
+     резкие появления слов, линии рисуются (SVG stroke), подсветка. Сервис «Плюс» выдуманный.
+     Сборка: node tools/render_reel.cjs primer-temnyy → reels/out/primer-temnyy.mp4 -->
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--bg:#0B0F14;--ink:#EEF4F8;--mute:#9AA8B4;--accent:#3DDBFF;--line:#1F2A33}
+.bg{position:absolute;inset:-40px;background:radial-gradient(800px 700px at 75% 30%,rgba(61,219,255,.14),transparent 60%),radial-gradient(700px 600px at 10% 85%,rgba(61,219,255,.07),transparent 60%),var(--bg);animation:zoom 15s linear both}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(238,244,248,.04) 2px,transparent 2px),linear-gradient(90deg,rgba(238,244,248,.04) 2px,transparent 2px);background-size:90px 90px}
+.label{position:absolute;left:90px;font-family:'Medeo Mono',monospace;font-size:40px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.row{position:absolute;left:90px;right:90px;display:flex;align-items:center;gap:32px;font-size:66px;font-weight:760;letter-spacing:-.02em;line-height:1.1}
+.row svg{flex:none;width:96px;height:96px}
+.pill{position:absolute;left:90px;display:inline-flex;align-items:center;gap:24px;height:140px;padding:0 64px;border-radius:70px;background:var(--accent);color:#06222B;font-size:62px;font-weight:820;letter-spacing:-.02em}
+.screen-glow{position:absolute;inset:0;border-radius:44px;background:radial-gradient(circle at 50% 40%,rgba(61,219,255,.45),rgba(61,219,255,.08) 70%)}
+.scan{position:absolute;left:0;right:0;top:0;height:90px;background:linear-gradient(180deg,transparent,rgba(61,219,255,.9),transparent)}
+@keyframes scan{from{transform:translateY(-90px)}to{transform:translateY(560px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 40px rgba(61,219,255,.35)}50%{box-shadow:0 0 110px rgba(61,219,255,.75)}}
+</style>
+</head>
+<body data-dur="15">
+<div class="stage">
+<div class="bg"></div><div class="grid"></div>
+
+<!-- Телефон: живёт в сценах 1 и 2 (0–7 с) -->
+<div class="sc" data-in="0" data-out="7" data-check-skip>
+  <div class="abs" style="left:390px;top:740px;width:300px;height:580px;animation:up .6s var(--ease) .7s both">
+    <div style="position:absolute;inset:0;animation:shake .35s linear 1.15s both">
+      <svg viewBox="0 0 300 580" width="300" height="580" style="position:absolute;inset:0;overflow:visible">
+        <rect x="4" y="4" width="292" height="572" rx="48" fill="#11181F" stroke="#3B4A56" stroke-width="8"/>
+        <rect x="26" y="40" width="248" height="500" rx="30" fill="#0B0F14"/>
+        <g fill="none" stroke="#EEF4F8" stroke-width="5" stroke-linecap="round" stroke-dasharray="400" style="animation:draw .45s var(--ease) 1.15s both,fadeout .4s linear 5.2s both;--len:400">
+          <path d="M170 210 L120 120 L95 60"/><path d="M170 210 L250 150"/><path d="M170 210 L230 330 L262 420"/>
+          <path d="M170 210 L80 260 L40 300"/><path d="M170 210 L140 380 L110 520"/><path d="M120 120 L60 140"/><path d="M230 330 L270 300"/>
+        </g>
+      </svg>
+      <div style="position:absolute;left:26px;top:40px;width:248px;height:500px;border-radius:30px;overflow:hidden">
+        <div class="scan" style="animation:fade .1s linear 4.5s both,scan 1.1s linear 4.5s both"></div>
+        <div class="screen-glow" style="animation:fade .5s var(--ease) 5.5s both"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 1. Хук -->
+<div class="sc" data-in="0" data-out="3.4">
+  <div class="label" style="top:300px;animation:fade .4s linear .1s both">Ремонт телефонов</div>
+  <h1 class="h" style="top:380px;font-size:150px">
+    <span style="animation:slam .55s var(--spring) .2s both">Разбили</span>
+    <span class="accent" style="animation:slam .55s var(--spring) .45s both">экран?</span>
+  </h1>
+</div>
+
+<!-- 2. Не покупайте новый -->
+<div class="sc" data-in="3.4" data-out="7">
+  <h2 class="h" style="top:300px;font-size:96px">
+    <span style="animation:up .5s var(--ease) 3.45s both">Не&nbsp;спешите</span>
+    <span style="animation:up .5s var(--ease) 3.6s both">покупать новый</span>
+  </h2>
+  <p class="t accent" style="top:560px;font-size:64px;font-weight:760;animation:up .5s var(--ease) 4.3s both">Заменим стекло при&nbsp;вас</p>
+</div>
+
+<!-- 3. Почему к нам -->
+<div class="sc" data-in="7" data-out="11">
+  <div class="label" style="top:320px;animation:fade .4s linear 7.05s both">Почему к&nbsp;нам</div>
+  <div class="row" style="top:420px;animation:fromL .5s var(--ease) 7.3s both">
+    <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="#3DDBFF" stroke-width="3"/><path d="M14 25 l7 7 l13 -15" fill="none" stroke="#3DDBFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" style="--len:40;animation:draw .35s var(--ease) 7.6s both"/></svg>
+    <span>Цена до&nbsp;начала ремонта</span>
+  </div>
+  <div class="row" style="top:640px;animation:fromL .5s var(--ease) 8.1s both">
+    <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="#3DDBFF" stroke-width="3"/><path d="M14 25 l7 7 l13 -15" fill="none" stroke="#3DDBFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" style="--len:40;animation:draw .35s var(--ease) 8.4s both"/></svg>
+    <span>Запчасти с&nbsp;гарантией</span>
+  </div>
+  <div class="row" style="top:860px;animation:fromL .5s var(--ease) 8.9s both">
+    <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="#3DDBFF" stroke-width="3"/><path d="M14 25 l7 7 l13 -15" fill="none" stroke="#3DDBFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" style="--len:40;animation:draw .35s var(--ease) 9.2s both"/></svg>
+    <span>Можно без&nbsp;записи</span>
+  </div>
+</div>
+
+<!-- 4. Финал -->
+<div class="sc" data-in="11" data-out="15">
+  <div class="abs" style="left:90px;top:330px;font-family:'Medeo Pixel',monospace;font-variation-settings:'ELSH' 20;font-size:220px;line-height:.9;color:var(--ink);text-shadow:0 0 60px rgba(61,219,255,.45);animation:slam .5s var(--spring) 11.1s both">ПЛЮС</div>
+  <div class="label" style="top:560px;animation:fade .4s linear 11.5s both">Ремонт телефонов</div>
+  <p class="t mute" style="top:650px;font-size:56px;animation:up .5s var(--ease) 11.8s both">Напишите модель телефона, ответим, сколько стоит ремонт</p>
+  <div class="pill" style="top:900px;animation:pop .5s var(--spring) 12.4s both,glow 1.6s ease-in-out 13s infinite">Написать в&nbsp;WhatsApp
+    <svg viewBox="0 0 24 24" width="56" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  </div>
+</div>
+
+</div>
+<script src="engine.js"></script>
+</body>
+</html>

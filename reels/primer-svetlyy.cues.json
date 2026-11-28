@@ -1,0 +1,10 @@
+{"dur": 15,
+ "music": {"style": "piano", "sections": [{"t": 0, "name": "groove"}, {"t": 14, "name": "outro"}]},
+ "sfx": [
+  {"type": "soft", "t": 0.2}, {"type": "soft", "t": 0.5}, {"type": "soft", "t": 0.8}, {"type": "marker", "t": 1.4},
+  {"type": "whoosh", "t": 3.35, "dur": 0.5}, {"type": "pop", "t": 3.65},
+  {"type": "type", "t": 4.7}, {"type": "type", "t": 4.9}, {"type": "type", "t": 5.1}, {"type": "type", "t": 5.3},
+  {"type": "pop", "t": 5.75},
+  {"type": "whoosh", "t": 7.15, "dur": 0.5}, {"type": "tick", "t": 7.45}, {"type": "tick", "t": 8.45}, {"type": "tick", "t": 9.45}, {"type": "marker", "t": 10.1},
+  {"type": "whoosh", "t": 11.15, "dur": 0.5}, {"type": "soft", "t": 11.5}, {"type": "ping", "t": 12.8}
+ ]}

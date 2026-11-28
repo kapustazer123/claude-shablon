@@ -1,0 +1,11 @@
+{"dur": 15,
+ "music": {"style": "marimba", "sections": [{"t": 0, "name": "groove"}, {"t": 14, "name": "outro"}]},
+ "sfx": [
+  {"type": "pop", "t": 0.2}, {"type": "soft", "t": 0.5}, {"type": "pop", "t": 0.9},
+  {"type": "whoosh", "t": 3.1, "dur": 0.5},
+  {"type": "soft", "t": 3.6}, {"type": "hit", "t": 4.6}, {"type": "hit", "t": 4.95}, {"type": "hit", "t": 5.3},
+  {"type": "whoosh", "t": 7.3, "dur": 0.5},
+  {"type": "pop", "t": 8.1}, {"type": "soft", "t": 8.5},
+  {"type": "whoosh", "t": 11.1, "dur": 0.5},
+  {"type": "soft", "t": 11.7}, {"type": "soft", "t": 12.0}, {"type": "pop", "t": 12.2}, {"type": "ping", "t": 12.9}
+ ]}
